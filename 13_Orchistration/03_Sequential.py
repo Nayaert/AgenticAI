@@ -1,11 +1,16 @@
 
 from typing import Annotated, TypedDict, Literal
 from langgraph.graph import StateGraph, START, END, add_messages
-from langchain_openai import ChatOpenAI
+#from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from pydantic import BaseModel, Field
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+#from dotenv import load_dotenv
+#import os
+
+#llm = ChatOpenAI(model="gpt-4o-mini", api_key=os.getenv("OPENAI_API_KEY"), temperature=0)
+llm = ChatOllama(model="qwen3:0.6b")
 
 class PipeState(TypedDict):
     topic: str

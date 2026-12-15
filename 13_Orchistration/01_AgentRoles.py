@@ -1,8 +1,15 @@
 from typing import TypedDict
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
+#from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+#from dotenv import load_dotenv
+#import os
+
+#load_dotenv()
+
+llm = ChatOllama(model="qwen3:0.6b")
+#llm = ChatOpenAI(model="gpt-4o-mini", api_key=os.getenv("OPENAI_API_KEY"))
 
 # Shared data
 class State(TypedDict):
