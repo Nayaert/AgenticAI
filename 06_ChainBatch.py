@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
@@ -8,7 +8,7 @@ load_dotenv()
 prompt = ChatPromptTemplate.from_template(
     "Write a one sentence fun fact about {topic}."
 )
-model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+model = ChatOllama(model="qwen3:0.6b", temperature=0)
 parser = StrOutputParser()
 
 # Connect the three steps: prompt, then model, then parser

@@ -9,6 +9,7 @@ prompt = ChatPromptTemplate.from_template(
     "Write a one sentence fun fact about {topic}."
 )
 model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+
 parser = StrOutputParser()
 
 # Connect the three steps: prompt, then model, then parser

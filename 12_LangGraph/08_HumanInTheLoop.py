@@ -4,11 +4,11 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 
 load_dotenv()
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOllama(model="qwen3:0.6b", temperature=0)
 
 
 class State(TypedDict):
@@ -58,6 +58,7 @@ graph.invoke(
 )
 
 answer = input("Approve? yes/no: ")
+
 result = graph.invoke(
     Command(resume=answer.lower() == "yes"),
     config
